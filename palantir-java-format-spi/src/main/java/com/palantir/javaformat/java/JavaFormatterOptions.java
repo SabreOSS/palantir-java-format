@@ -28,6 +28,9 @@ import com.google.errorprone.annotations.Immutable;
 @Immutable
 public final class JavaFormatterOptions {
 
+    static final int INDENTATION_MULTIPLIER = Integer.parseInt(System.getProperty("indentationMultiplier", "0"));
+    static final int MAX_LINE_LENGTH = Integer.parseInt(System.getProperty("maxLineLength", "0"));
+
     public enum Style {
         /** The default Palantir Java Style configuration. */
         PALANTIR(2, 120),
@@ -42,8 +45,8 @@ public final class JavaFormatterOptions {
         private final int maxLineLength;
 
         Style(int indentationMultiplier, int maxLineLength) {
-            this.indentationMultiplier = indentationMultiplier;
-            this.maxLineLength = maxLineLength;
+            this.indentationMultiplier = INDENTATION_MULTIPLIER > 0 ? INDENTATION_MULTIPLIER : indentationMultiplier;
+            this.maxLineLength = MAX_LINE_LENGTH > 0 ? MAX_LINE_LENGTH : maxLineLength;
         }
 
         int indentationMultiplier() {
@@ -99,7 +102,8 @@ public final class JavaFormatterOptions {
 
         private boolean formatJavadoc = false;
 
-        private Builder() {}
+        private Builder() {
+        }
 
         public Builder style(Style style) {
             this.style = style;
